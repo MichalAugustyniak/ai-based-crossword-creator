@@ -1,24 +1,33 @@
 package com.aibasedcrosswordcreator.aiservice.handler;
 
 import com.aibasedcrosswordcreator.aiservice.exception.RateLimitException;
+import com.aibasedcrosswordcreator.aiservice.exception.RegistryException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.time.ZonedDateTime;
-
-@ControllerAdvice
+@Slf4j
+@RestControllerAdvice
 public class ApiExceptionHandler {
+    @ExceptionHandler(RateLimitException.class)
+    public ProblemDetail rateLimitException(RateLimitException ex) {
+        log.warn("Rate limit error: {}", ex.getMessage());
 
-    @ExceptionHandler(value = RateLimitException.class)
-    public ResponseEntity<Object> aiException(Exception e) {
-        var status = HttpStatus.INTERNAL_SERVER_ERROR;
-        var response = new ApiExceptionResponse(
-                e.getMessage(),
-                ZonedDateTime.now(),
-                status
-        );
-        return new ResponseEntity<>(response, status);
+        var problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Server error");
+        problemDetail.setTitle("Server Error");
+
+        return problemDetail;
+    }
+
+    @ExceptionHandler(RegistryException.class)
+    public ProblemDetail registryException(RegistryException ex) {
+        log.warn("Registry exception: {}", ex.getMessage());
+
+        var problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problemDetail.setTitle("Registry Exception");
+
+        return problemDetail;
     }
 }

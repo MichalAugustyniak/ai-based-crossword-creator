@@ -17,7 +17,7 @@ public class EndpointActionHandlerUsingServiceRegistry<S> {
         if (!handlers.containsKey(key)) {
             throw new RegistryException(String.format("Handler not found for key '%s'.", key));
         }
-        return Optional.ofNullable(handlers.get(key))
-                .orElseThrow(() -> new RegistryException(String.format("Handler is null for key '%s'.", key)));
+
+        return handlers.get(key);
     }
 }

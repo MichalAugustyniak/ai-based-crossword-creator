@@ -55,7 +55,7 @@ public class UserService {
     }
 
     public void updateUser(@NotNull UserUpdateRequest request) {
-        throw new NotImplementedException();
+        throw new NotImplementedException("User update not implemented yet");
     }
 
     public void createUser(@NotNull UserCreationRequest request) throws JsonProcessingException {

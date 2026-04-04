@@ -2,46 +2,32 @@ package com.aibasedcrosswordcreator.authservice.handler;
 
 import com.aibasedcrosswordcreator.authservice.exception.ApiClientException;
 import com.aibasedcrosswordcreator.authservice.exception.ApiServerException;
-import com.aibasedcrosswordcreator.authservice.exception.NotImplementedException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.time.ZonedDateTime;
-
-@ControllerAdvice
+@Slf4j
+@RestControllerAdvice
 public class ApiExceptionHandler {
-    @ExceptionHandler(value = {NotImplementedException.class})
-    public ResponseEntity<Object> notImplementedException(NotImplementedException e) {
-        HttpStatus status = HttpStatus.NOT_IMPLEMENTED;
-        ApiException exception = new ApiException(
-                e.getMessage(),
-                status,
-                ZonedDateTime.now()
-        );
-        return new ResponseEntity<>(exception, status);
+    @ExceptionHandler(ApiServerException.class)
+    public ProblemDetail serverException(ApiServerException ex) {
+        log.warn("External API server-side error: {}", ex.getMessage());
+
+        var problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage());
+        problemDetail.setTitle("Server Error");
+
+        return problemDetail;
     }
 
-    @ExceptionHandler(value = {ApiServerException.class})
-    public ResponseEntity<Object> serverException(ApiServerException e) {
-        HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
-        ApiException exception = new ApiException(
-                e.getMessage(),
-                status,
-                ZonedDateTime.now()
-        );
-        return new ResponseEntity<>(exception, status);
-    }
+    @ExceptionHandler(ApiClientException.class)
+    public ProblemDetail clientError(ApiClientException ex) {
+        log.warn("External API client-side error: {}", ex.getMessage());
 
-    @ExceptionHandler(value = {ApiClientException.class})
-    public ResponseEntity<Object> clientError(ApiClientException e) {
-        HttpStatus status = HttpStatus.BAD_REQUEST;
-        ApiException exception = new ApiException(
-                e.getMessage(),
-                status,
-                ZonedDateTime.now()
-        );
-        return new ResponseEntity<>(exception, status);
+        var problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, ex.getMessage());
+        problemDetail.setTitle("Server Error");
+
+        return problemDetail;
     }
 }

@@ -3,45 +3,42 @@ package com.aibasedcrosswordcreator.userservice.handler;
 import com.aibasedcrosswordcreator.userservice.exception.NotImplementedException;
 import com.aibasedcrosswordcreator.userservice.exception.UserNotFoundException;
 import com.fasterxml.jackson.core.JsonProcessingException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.http.ProblemDetail;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import java.time.ZonedDateTime;
-
-@ControllerAdvice
+@Slf4j
+@RestControllerAdvice
 public class ApiExceptionHandler {
-    @ExceptionHandler(value = UserNotFoundException.class)
-    public ResponseEntity<Object> userNotFoundException(UserNotFoundException e) {
-        var status = HttpStatus.NOT_FOUND;
-        var exception = new ApiException(
-                e.getMessage(),
-                ZonedDateTime.now(),
-                status
-        );
-        return new ResponseEntity<>(exception, status);
+    @ExceptionHandler(UserNotFoundException.class)
+    public ProblemDetail userNotFoundException(UserNotFoundException ex) {
+        log.warn("User not found exception: {}", ex.getMessage());
+
+        var problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problemDetail.setTitle("User Not Found");
+
+        return problemDetail;
     }
 
-    @ExceptionHandler(value = NotImplementedException.class)
-    public ResponseEntity<Object> notImplementedException(UserNotFoundException e) {
-        var status = HttpStatus.NOT_FOUND;
-        var exception = new ApiException(
-                e.getMessage(),
-                ZonedDateTime.now(),
-                status
-        );
-        return new ResponseEntity<>(exception, status);
+    @ExceptionHandler(NotImplementedException.class)
+    public ProblemDetail notImplementedException(NotImplementedException ex) {
+        log.warn("Not implemented exception: {}", ex.getMessage());
+
+        var problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_IMPLEMENTED, ex.getMessage());
+        problemDetail.setTitle("Not Implemented");
+
+        return problemDetail;
     }
 
-    @ExceptionHandler(value = JsonProcessingException.class)
-    public ResponseEntity<Object> jsonProcessingException(JsonProcessingException e) {
-        var status = HttpStatus.INTERNAL_SERVER_ERROR;
-        var exception = new ApiException(
-                "Server-side JSON processing error",
-                ZonedDateTime.now(),
-                status
-        );
-        return new ResponseEntity<>(exception, status);
+    @ExceptionHandler(JsonProcessingException.class)
+    public ProblemDetail jsonProcessingException(JsonProcessingException ex) {
+        log.warn("JSON processing error: {}", ex.getMessage());
+
+        var problemDetail = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "Server-side JSON processing error");
+        problemDetail.setTitle("Server Error");
+
+        return problemDetail;
     }
 }
