@@ -1,10 +1,10 @@
 package com.aibasedcrosswordcreator.configmanagementservice.service;
 
 import com.aibasedcrosswordcreator.configmanagementservice.dto.*;
+import com.aibasedcrosswordcreator.configmanagementservice.exception.NotImplementedException;
 import com.aibasedcrosswordcreator.configmanagementservice.exception.PropertyNotFoundException;
 import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang.NotImplementedException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.redis.core.StringRedisTemplate;
