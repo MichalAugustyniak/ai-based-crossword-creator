@@ -1,11 +1,19 @@
-FROM maven:3.9.11-eclipse-temurin-17-alpine AS build
-WORKDIR /app
-COPY pom.xml .
-COPY src ./src
-RUN mvn clean package -DskipTests
+# Build stage
+FROM maven:3.9.11-eclipse-temurin-25 AS build
 
-FROM eclipse-temurin:17-jre
 WORKDIR /app
-COPY --from=build /app/target/*.jar app.jar
+
+COPY pom.xml .
+COPY api-gateway/pom.xml api-gateway/pom.xml
+COPY api-gateway/src api-gateway/src
+
+RUN mvn -pl api-gateway clean package -DskipTests
+
+# Runtime stage
+FROM eclipse-temurin:25-jre
+
+WORKDIR /app
+
+COPY --from=build /app/api-gateway/target/*.jar app.jar
 
 ENTRYPOINT ["java", "-jar", "app.jar"]
