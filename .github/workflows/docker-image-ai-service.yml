@@ -4,9 +4,6 @@ on:
   push:
     branches: [ "main" ]
     paths: [ "ai-service/**/*" ]
-  pull_request:
-    branches: [ "main" ]
-    paths: [ "ai-service/**/*" ]
 
 jobs:
 
