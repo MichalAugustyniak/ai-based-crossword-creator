@@ -70,7 +70,7 @@ public class StandardCrosswordService {
 
     public GetCrosswordsResponseDTO getCrosswords(@NotNull GetCrosswordsRequestDTO request) {
         log.info("Fetching crosswords...");
-        Specification<StandardCrossword> specification = Specification.where(null);
+        Specification<StandardCrossword> specification = Specification.unrestricted();
         try {
             if (request.creator() != null) {
                 specification = specification.and(StandardCrosswordUtil.getCreatorSpecification(request.creator()));
