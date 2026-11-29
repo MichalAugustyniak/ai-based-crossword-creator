@@ -7,7 +7,7 @@ COPY pom.xml .
 COPY eureka/pom.xml eureka/pom.xml
 COPY eureka/src eureka/src
 
-RUN mvn -pl eureka clean package -DskipTests
+RUN mvn -f eureka/pom.xml clean package -DskipTests
 
 # Runtime stage
 FROM eclipse-temurin:25-jre

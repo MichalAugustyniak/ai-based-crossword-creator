@@ -7,7 +7,7 @@ COPY pom.xml .
 COPY ai-service/pom.xml ai-service/pom.xml
 COPY ai-service/src ai-service/src
 
-RUN mvn -pl ai-service clean package -DskipTests
+RUN mvn -f ai-service/pom.xml clean package -DskipTests
 
 # Runtime stage
 FROM eclipse-temurin:25-jre

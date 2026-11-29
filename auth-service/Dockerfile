@@ -7,7 +7,7 @@ COPY pom.xml .
 COPY auth-service/pom.xml auth-service/pom.xml
 COPY auth-service/src auth-service/src
 
-RUN mvn -pl auth-service clean package -DskipTests
+RUN mvn -f auth-service/pom.xml clean package -DskipTests
 
 # Runtime stage
 FROM eclipse-temurin:25-jre
