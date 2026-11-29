@@ -7,7 +7,7 @@ COPY pom.xml .
 COPY config-management-service/pom.xml config-management-service/pom.xml
 COPY config-management-service/src config-management-service/src
 
-RUN mvn -pl config-management-service clean package -DskipTests
+RUN mvn -f config-management-service/pom.xml clean package -DskipTests
 
 # Runtime stage
 FROM eclipse-temurin:25-jre

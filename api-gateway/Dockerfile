@@ -7,7 +7,7 @@ COPY pom.xml .
 COPY api-gateway/pom.xml api-gateway/pom.xml
 COPY api-gateway/src api-gateway/src
 
-RUN mvn -pl api-gateway clean package -DskipTests
+RUN mvn -f api-gateway/pom.xml clean package -DskipTests
 
 # Runtime stage
 FROM eclipse-temurin:25-jre

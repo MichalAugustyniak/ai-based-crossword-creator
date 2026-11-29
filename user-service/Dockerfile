@@ -7,7 +7,7 @@ COPY pom.xml .
 COPY user-service/pom.xml user-service/pom.xml
 COPY user-service/src user-service/src
 
-RUN mvn -pl user-service clean package -DskipTests
+RUN mvn -f user-service/pom.xml clean package -DskipTests
 
 # Runtime stage
 FROM eclipse-temurin:25-jre

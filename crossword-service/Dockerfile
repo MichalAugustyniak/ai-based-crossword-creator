@@ -7,7 +7,7 @@ COPY pom.xml .
 COPY crossword-service/pom.xml crossword-service/pom.xml
 COPY crossword-service/src crossword-service/src
 
-RUN mvn -pl crossword-service clean package -DskipTests
+RUN mvn -f crossword-service/pom.xml clean package -DskipTests
 
 # Runtime stage
 FROM eclipse-temurin:25-jre

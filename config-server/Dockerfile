@@ -7,7 +7,7 @@ COPY pom.xml .
 COPY config-server/pom.xml config-server/pom.xml
 COPY config-server/src config-server/src
 
-RUN mvn -pl config-server clean package -DskipTests
+RUN mvn -f config-server/pom.xml clean package -DskipTests
 
 # Runtime stage
 FROM eclipse-temurin:25-jre
