@@ -1,11 +1,9 @@
 package com.aibasedcrosswordcreator.crosswordservice.service;
 
-import com.aibasedcrosswordcreator.crosswordservice.api.AiServiceApi;
+import com.aibasedcrosswordcreator.crosswordservice.api.AiServiceClient;
 import com.aibasedcrosswordcreator.crosswordservice.dto.*;
 import com.aibasedcrosswordcreator.crosswordservice.exception.AiException;
 import com.aibasedcrosswordcreator.crosswordservice.helper.WordHelper;
-import com.aibasedcrosswordcreator.crosswordservice.keycloak.api.KeycloakApi;
-import com.aibasedcrosswordcreator.crosswordservice.keycloak.dto.Token;
 import com.aibasedcrosswordcreator.crosswordservice.model.*;
 import com.aibasedcrosswordcreator.crosswordservice.prompt.WordPromptBuilder;
 import com.aibasedcrosswordcreator.crosswordservice.prompt.WordPromptParser;
@@ -31,12 +29,9 @@ public class WordService {
     private final ProviderRepository providerRepository;
     private final ModelRepository modelRepository;
     private final ClueRepository clueRepository;
-    private final AiServiceApi aiServiceApi;
+    private final AiServiceClient aiServiceClient;
     private final WordPromptBuilder wordPromptBuilder;
     private final int attemptsLimit;
-    private final KeycloakApi keycloakApi;
-    private final String adminUsername;
-    private final String adminPassword;
 
     public WordService(
             WordRepository wordRepository,
@@ -46,12 +41,9 @@ public class WordService {
             ProviderRepository providerRepository,
             ModelRepository modelRepository,
             ClueRepository clueRepository,
-            AiServiceApi aiServiceApi,
+            AiServiceClient aiServiceClient,
             WordPromptBuilder wordPromptBuilder,
-            @Value("${crossword-service.attempts-limit}") int attemptsLimit,
-            KeycloakApi keycloakApi,
-            @Value("${keycloak.admin.username}") String adminUsername,
-            @Value("${keycloak.admin.password}") String adminPassword
+            @Value("${crossword-service.attempts-limit}") int attemptsLimit
     ) {
         this.wordRepository = wordRepository;
         this.themeRepository = themeRepository;
@@ -60,23 +52,19 @@ public class WordService {
         this.providerRepository = providerRepository;
         this.modelRepository = modelRepository;
         this.clueRepository = clueRepository;
-        this.aiServiceApi = aiServiceApi;
+        this.aiServiceClient = aiServiceClient;
         this.wordPromptBuilder = wordPromptBuilder;
         this.attemptsLimit = attemptsLimit;
-        this.keycloakApi = keycloakApi;
-        this.adminUsername = adminUsername;
-        this.adminPassword = adminPassword;
     }
 
     public WordsResponse generateWords(@NotNull GenerateWordsRequest generateWordsRequestDTO) {
-        Token token = keycloakApi.getToken(adminUsername, adminPassword, "password");
         String prompt = wordPromptBuilder.generateWords(generateWordsRequestDTO.details());
         AiRequest body = new AiRequest(prompt, generateWordsRequestDTO.provider(), generateWordsRequestDTO.model());
         List<String> words = null;
         int currentAttempt = 0;
         while (currentAttempt < attemptsLimit) {
             try {
-                AiResponse response = aiServiceApi.sendMessage(body, token.getAccessToken());
+                AiResponse response = aiServiceClient.sendMessage(body);
                 words = wordPromptBuilder.getParser().parseGeneratedWordsToList(response.message());
                 break;
             } catch (Exception e) {
@@ -129,11 +117,11 @@ public class WordService {
         currentAttempt = 0;
         while (currentAttempt < attemptsLimit) {
             try {
-                String response = aiServiceApi.sendMessage(new AiRequest(
+                String response = aiServiceClient.sendMessage(new AiRequest(
                         generateWordsRequestDTO.provider(),
                         generateWordsRequestDTO.model(),
                         prompt + Arrays.asList(filteredWords)
-                ), token.getAccessToken()).message();
+                )).message();
                 clues = parser.parseGeneratedCluesToList(response);
                 break;
             } catch (Exception e) {
@@ -151,11 +139,11 @@ public class WordService {
         while (clues.size() < filteredWords.length) {
             try {
                 String[] wordsLeft = Arrays.copyOfRange(filteredWords, clues.size(), filteredWords.length);
-                String nextClues = aiServiceApi.sendMessage(new AiRequest(
+                String nextClues = aiServiceClient.sendMessage(new AiRequest(
                         generateWordsRequestDTO.provider(),
                         generateWordsRequestDTO.model(),
                         prompt + Arrays.asList(wordsLeft)
-                ), token.getAccessToken()).message();
+                )).message();
                 clues.addAll(parser.parseGeneratedCluesToList(nextClues));
                 currentAttempt = 0;
             } catch (Exception e) {
@@ -178,7 +166,6 @@ public class WordService {
     }
 
     public void saveWordsAndGenerateClues(@NotNull SaveWordsAndGenerateCluesRequest request) {
-        Token token = keycloakApi.getToken(adminUsername, adminPassword, "client_credentials");
         String query = wordPromptBuilder.generateClues(request);
         WordPromptParser parser = wordPromptBuilder.getParser();
         String providerName = request.provider();
@@ -203,7 +190,7 @@ public class WordService {
         int currentAttempt = 0;
         while (currentAttempt < attemptsLimit) {
             try {
-                AiResponse response = aiServiceApi.sendMessage(new AiRequest(providerName, modelName, query + List.of(request.words())), token.getAccessToken());
+                AiResponse response = aiServiceClient.sendMessage(new AiRequest(providerName, modelName, query + List.of(request.words())));
                 clues = parser.parseGeneratedCluesToList(response.message());
                 break;
             } catch (Exception e) {
@@ -221,7 +208,7 @@ public class WordService {
         while (clues.size() < request.words().size()) {
             try {
                 String[] wordsLeft = Arrays.copyOfRange(wordList, clues.size(), wordList.length);
-                AiResponse response = aiServiceApi.sendMessage(new AiRequest(providerName, modelName, query + Arrays.asList(wordsLeft)), token.getAccessToken());
+                AiResponse response = aiServiceClient.sendMessage(new AiRequest(providerName, modelName, query + Arrays.asList(wordsLeft)));
                 List<String> nextClues = parser.parseGeneratedCluesToList(response.message());
                 clues.addAll(nextClues);
             } catch (Exception e) {
