@@ -8,13 +8,6 @@ on:
       - "crossword-service/**"
       - "pom.xml"
 
-  pull_request:
-    branches:
-      - main
-    paths:
-      - "crossword-service/**"
-      - "pom.xml"
-
 jobs:
   test:
     name: Run Crossword Service Tests
