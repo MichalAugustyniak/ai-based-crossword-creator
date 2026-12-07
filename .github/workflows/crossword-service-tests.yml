@@ -1,7 +1,16 @@
 name: Crossword Service Tests
 
 on:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - "crossword-service/**"
+      - "pom.xml"
+
   pull_request:
+    branches:
+      - main
     paths:
       - "crossword-service/**"
       - "pom.xml"
