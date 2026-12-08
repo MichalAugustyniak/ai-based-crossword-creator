@@ -150,7 +150,7 @@ Creates a new user.
 
 ### 1. 🔹 Generate a crossword
 
-**POST** `/api/crosswords?action=generate&type={crossword-type}`
+**POST** `/api/standard-crosswords/generate`
 
 Generates a crossword.
 
@@ -172,7 +172,7 @@ Generates a crossword.
 #### Response `201 CREATED`
 ```json
 {
-  "uuid": "147fa27b-1563-4a3d-9999-5433a30bac0d",
+  "id": "147fa27b15634a3d99995433",
   "theme": "informatyka",
   "height": 10,
   "width": 10,
@@ -195,7 +195,7 @@ Generates a crossword.
       "text": "komputer",
       "identifier": "1",
       "clue": "komputer",
-      "orientation": "h",
+      "orientation": "HORIZONTAL",
       "coordinates": {
         "hindex": 4,
         "windex": 0
@@ -205,7 +205,7 @@ Generates a crossword.
       "text": "internet",
       "identifier": "3",
       "clue": "internet",
-      "orientation": "v",
+      "orientation": "VERTICAL",
       "coordinates": {
         "hindex": 2,
         "windex": 5
@@ -215,7 +215,7 @@ Generates a crossword.
       "text": "procesor",
       "identifier": "5",
       "clue": "procesor",
-      "orientation": "h",
+      "orientation": "HORIZONTAL",
       "coordinates": {
         "hindex": 0,
         "windex": 1
@@ -225,7 +225,7 @@ Generates a crossword.
       "text": "pamięć",
       "identifier": "4",
       "clue": "pamięć",
-      "orientation": "v",
+      "orientation": "VERTICAL",
       "coordinates": {
         "hindex": 4,
         "windex": 3
@@ -235,19 +235,20 @@ Generates a crossword.
       "text": "python",
       "identifier": "2",
       "clue": "python",
-      "orientation": "v",
+      "orientation": "VERTICAL",
       "coordinates": {
         "hindex": 0,
         "windex": 1
       }
     }
-  ]
+  ],
+  "identifierDisplayMode": "SEPARATE_CELL"
 }
 ```
 
 ### 2. 🔹 Retrieve a crossword
 
-**POST** `/api/crosswords/{uuid}`
+**POST** `/api/standard-crosswords/{id}`
 
 Retrieves a crossword.
 
@@ -256,7 +257,7 @@ Retrieves a crossword.
 #### Response `200 OK`
 ```json
 {
-  "uuid": "147fa27b-1563-4a3d-9999-5433a30bac0d",
+  "id": "147fa27b15634a3d99995433",
   "theme": "informatyka",
   "height": 10,
   "width": 10,
@@ -279,7 +280,7 @@ Retrieves a crossword.
       "text": "komputer",
       "identifier": "1",
       "clue": "komputer",
-      "orientation": "h",
+      "orientation": "HORIZONTAL",
       "coordinates": {
         "hindex": 4,
         "windex": 0
@@ -289,7 +290,7 @@ Retrieves a crossword.
       "text": "internet",
       "identifier": "3",
       "clue": "internet",
-      "orientation": "v",
+      "orientation": "VERTICAL",
       "coordinates": {
         "hindex": 2,
         "windex": 5
@@ -299,7 +300,7 @@ Retrieves a crossword.
       "text": "procesor",
       "identifier": "5",
       "clue": "procesor",
-      "orientation": "h",
+      "orientation": "HORIZONTAL",
       "coordinates": {
         "hindex": 0,
         "windex": 1
@@ -309,7 +310,7 @@ Retrieves a crossword.
       "text": "pamięć",
       "identifier": "4",
       "clue": "pamięć",
-      "orientation": "v",
+      "orientation": "VERTICAL",
       "coordinates": {
         "hindex": 4,
         "windex": 3
@@ -319,19 +320,20 @@ Retrieves a crossword.
       "text": "python",
       "identifier": "2",
       "clue": "python",
-      "orientation": "v",
+      "orientation": "VERTICAL",
       "coordinates": {
         "hindex": 0,
         "windex": 1
       }
     }
-  ]
+  ],
+  "identifierDisplayMode": "SEPARATE_CELL"
 }
 ```
 
 ### 3. 🔹 Retrieve crosswords
 
-**POST** `/api/crosswords`
+**POST** `/api/standard-crosswords`
 
 Retrieves crossword crosswords using provided parameters.
 
@@ -344,9 +346,9 @@ Retrieves crossword crosswords using provided parameters.
 | `provider` | string | Filters by ai provider      | `"openai"`                              |
 | `model`    | string | Filters by ai model         | `"gpt-5-nano"`                          |
 | `language` | string | Filters by language         | `"english"`                             |
+| `theme`    | string | Filters by theme            | `"computer science"`                    |
 | `page`     | number | Page number (pagination)    | `0`                                     |
 | `size`     | number | Page size (pagination)      | `10`                                    |
-| `type`     | string | Filters by crossword type   | `"standard-crossword"`                  |
 
 ### Example
 
@@ -358,7 +360,7 @@ Retrieves crossword crosswords using provided parameters.
   "totalElements": 1,
   "crosswords": [
     {
-      "uuid": "147fa27b-1563-4a3d-9999-5433a30bac0d",
+      "id": "147fa27b15634a3d99995433",
       "theme": "informatyka",
       "height": 10,
       "width": 10,
@@ -381,7 +383,7 @@ Retrieves crossword crosswords using provided parameters.
           "text": "komputer",
           "identifier": "1",
           "clue": "komputer",
-          "orientation": "h",
+          "orientation": "HORIZONTAL",
           "coordinates": {
             "hindex": 4,
             "windex": 0
@@ -391,7 +393,7 @@ Retrieves crossword crosswords using provided parameters.
           "text": "internet",
           "identifier": "3",
           "clue": "internet",
-          "orientation": "v",
+          "orientation": "VERTICAL",
           "coordinates": {
             "hindex": 2,
             "windex": 5
@@ -401,7 +403,7 @@ Retrieves crossword crosswords using provided parameters.
           "text": "procesor",
           "identifier": "5",
           "clue": "procesor",
-          "orientation": "h",
+          "orientation": "HORIZONTAL",
           "coordinates": {
             "hindex": 0,
             "windex": 1
@@ -411,7 +413,7 @@ Retrieves crossword crosswords using provided parameters.
           "text": "pamięć",
           "identifier": "4",
           "clue": "pamięć",
-          "orientation": "v",
+          "orientation": "VERTICAL",
           "coordinates": {
             "hindex": 4,
             "windex": 3
@@ -421,13 +423,14 @@ Retrieves crossword crosswords using provided parameters.
           "text": "python",
           "identifier": "2",
           "clue": "python",
-          "orientation": "v",
+          "orientation": "VERTICAL",
           "coordinates": {
             "hindex": 0,
             "windex": 1
           }
         }
-      ]
+      ],
+      "identifierDisplayMode": "SEPARATE_CELL"
     }
   ]
 }
@@ -435,7 +438,7 @@ Retrieves crossword crosswords using provided parameters.
 
 ### 4. 🔹 Save words with clues
 
-**POST** `/api/words?action=save-words-with-clues`
+**POST** `/api/words/save-with-clues`
 
 Saves words with clues.
 
@@ -471,11 +474,11 @@ Saves words with clues.
 }
 ```
 
-#### Response `201 CREATED`
+#### Response `200 OK`
 
 ### 5. 🔹 Save words and generate clues
 
-**POST** `/api/words?action=save-words-generate-clues`
+**POST** `/api/words/save-and-generate-clues`
 
 Saves words and clues using selected provider and model.
 
@@ -492,11 +495,11 @@ Saves words and clues using selected provider and model.
 }
 ```
 
-#### Response `201 CREATED`
+#### Response `200 OK`
 
 ### 6. 🔹 Generate words and clues
 
-**POST** `/api/words?action=generate-words`
+**POST** `/api/words/generate`
 
 Generates words and clues using selected provider and model.
 
