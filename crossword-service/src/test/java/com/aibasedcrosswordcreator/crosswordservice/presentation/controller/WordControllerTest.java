@@ -5,8 +5,8 @@ import com.aibasedcrosswordcreator.crosswordservice.application.service.WordServ
 import com.aibasedcrosswordcreator.crosswordservice.application.service.command.GenerateWordsCommand;
 import com.aibasedcrosswordcreator.crosswordservice.application.service.command.SaveWordsAndGenerateCluesCommand;
 import com.aibasedcrosswordcreator.crosswordservice.application.service.command.SaveWordsWithCluesCommand;
-import com.aibasedcrosswordcreator.crosswordservice.infrastructure.security.JwtConverterProperties;
 import com.aibasedcrosswordcreator.crosswordservice.infrastructure.security.SecurityConfig;
+import com.aibasedcrosswordcreator.starter.security.JwtConverterProperties;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

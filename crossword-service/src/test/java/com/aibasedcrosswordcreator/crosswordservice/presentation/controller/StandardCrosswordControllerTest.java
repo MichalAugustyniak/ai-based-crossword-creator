@@ -7,10 +7,10 @@ import com.aibasedcrosswordcreator.crosswordservice.application.service.command.
 import com.aibasedcrosswordcreator.crosswordservice.application.service.command.GetStandardCrosswordCommand;
 import com.aibasedcrosswordcreator.crosswordservice.application.service.command.GetStandardCrosswordsCommand;
 import com.aibasedcrosswordcreator.crosswordservice.domain.model.IdentifierDisplayMode;
-import com.aibasedcrosswordcreator.crosswordservice.infrastructure.security.JwtConverterProperties;
 import com.aibasedcrosswordcreator.crosswordservice.infrastructure.security.SecurityConfig;
 import com.aibasedcrosswordcreator.crosswordservice.presentation.controller.model.GetStandardCrosswordResponseDto;
 import com.aibasedcrosswordcreator.crosswordservice.presentation.controller.model.mapper.GetStandardCrosswordResponseDtoMapper;
+import com.aibasedcrosswordcreator.starter.security.JwtConverterProperties;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;

@@ -1,4 +1,4 @@
-package com.aibasedcrosswordcreator.crosswordservice.infrastructure.security;
+package com.aibasedcrosswordcreator.starter.security;
 
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
@@ -37,23 +37,34 @@ public class JwtConverter implements Converter<Jwt, AbstractAuthenticationToken>
 
     private String getPrincipalClaimName(Jwt jwt) {
         String claimName = JwtClaimNames.SUB;
-        if (properties.getPrincipalAttribute() != null) {
-            claimName = properties.getPrincipalAttribute();
+        if (properties.principalAttribute() != null) {
+            claimName = properties.principalAttribute();
         }
         return jwt.getClaim(claimName);
     }
 
     private Collection<? extends GrantedAuthority> extractResourceRoles(Jwt jwt) {
         Map<String, Object> resourceAccess = jwt.getClaim("resource_access");
-        Map<String, Object> resource;
-        Collection<String> resourceRoles;
 
-        if (resourceAccess == null
-                || (resource = (Map<String, Object>) resourceAccess.get(properties.getResourceId())) == null
-                || (resourceRoles = (Collection<String>) resource.get("roles")) == null) {
+        if (resourceAccess == null) {
             return Set.of();
         }
-        return resourceRoles.stream()
+
+        Object resourceObject = resourceAccess.get(properties.resourceId());
+
+        if (!(resourceObject instanceof Map<?, ?> resource)) {
+            return Set.of();
+        }
+
+        Object rolesObject = resource.get("roles");
+
+        if (!(rolesObject instanceof Collection<?> roles)) {
+            return Set.of();
+        }
+
+        return roles.stream()
+                .filter(String.class::isInstance)
+                .map(String.class::cast)
                 .map(role -> new SimpleGrantedAuthority("ROLE_" + role))
                 .collect(Collectors.toSet());
     }

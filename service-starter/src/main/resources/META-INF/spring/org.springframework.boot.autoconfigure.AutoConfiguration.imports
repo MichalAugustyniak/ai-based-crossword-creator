@@ -1,0 +1,3 @@
+com.aibasedcrosswordcreator.starter.config.RequestLoggingAutoConfiguration
+com.aibasedcrosswordcreator.starter.config.CorsAutoConfiguration
+com.aibasedcrosswordcreator.starter.config.SecurityAutoConfiguration

@@ -1,6 +1,6 @@
 package com.aibasedcrosswordcreator.crosswordservice.infrastructure.config;
 
-import com.aibasedcrosswordcreator.crosswordservice.presentation.interceptor.RequestLoggingInterceptor;
+import com.aibasedcrosswordcreator.starter.logging.RequestLoggingInterceptor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
