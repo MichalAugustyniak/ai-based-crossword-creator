@@ -7,20 +7,14 @@ import com.aibasedcrosswordcreator.crosswordservice.application.service.command.
 import com.aibasedcrosswordcreator.crosswordservice.application.service.command.GetStandardCrosswordCommand;
 import com.aibasedcrosswordcreator.crosswordservice.application.service.command.GetStandardCrosswordsCommand;
 import com.aibasedcrosswordcreator.crosswordservice.domain.model.IdentifierDisplayMode;
-import com.aibasedcrosswordcreator.crosswordservice.infrastructure.security.SecurityConfig;
 import com.aibasedcrosswordcreator.crosswordservice.presentation.controller.model.GetStandardCrosswordResponseDto;
 import com.aibasedcrosswordcreator.crosswordservice.presentation.controller.model.mapper.GetStandardCrosswordResponseDtoMapper;
-import com.aibasedcrosswordcreator.starter.security.JwtConverterProperties;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -33,12 +27,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(StandardCrosswordController.class)
-@ActiveProfiles("test")
-@Import({
-        SecurityConfig.class,
-        StandardCrosswordControllerTest.TestConfig.class
-})
-class StandardCrosswordControllerTest {
+class StandardCrosswordControllerTest extends BaseControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
@@ -48,11 +37,6 @@ class StandardCrosswordControllerTest {
 
     @MockitoBean
     private GetStandardCrosswordResponseDtoMapper mapper;
-
-    @TestConfiguration
-    @EnableConfigurationProperties(JwtConverterProperties.class)
-    static class TestConfig {
-    }
 
     @Nested
     @DisplayName("POST /api/standard-crosswords")
