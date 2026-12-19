@@ -5,18 +5,12 @@ import com.aibasedcrosswordcreator.crosswordservice.application.service.WordServ
 import com.aibasedcrosswordcreator.crosswordservice.application.service.command.GenerateWordsCommand;
 import com.aibasedcrosswordcreator.crosswordservice.application.service.command.SaveWordsAndGenerateCluesCommand;
 import com.aibasedcrosswordcreator.crosswordservice.application.service.command.SaveWordsWithCluesCommand;
-import com.aibasedcrosswordcreator.crosswordservice.infrastructure.security.JwtConverterProperties;
-import com.aibasedcrosswordcreator.crosswordservice.infrastructure.security.SecurityConfig;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.properties.EnableConfigurationProperties;
-import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
-import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -29,23 +23,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @WebMvcTest(WordController.class)
-@ActiveProfiles("test")
-@Import({
-        SecurityConfig.class,
-        WordControllerTest.TestConfig.class
-})
-class WordControllerTest {
+class WordControllerTest extends BaseControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
 
     @MockitoBean
     private WordService service;
-
-    @TestConfiguration
-    @EnableConfigurationProperties(JwtConverterProperties.class)
-    static class TestConfig {
-    }
 
     @Test
     @WithMockUser(roles = "admin")

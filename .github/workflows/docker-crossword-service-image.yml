@@ -5,6 +5,7 @@ on:
     branches: [ "main" ]
     paths:
       - "crossword-service/**"
+      - "service-starter/**"
       - "pom.xml"
 
 jobs:

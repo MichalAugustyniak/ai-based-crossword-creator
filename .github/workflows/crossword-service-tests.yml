@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "crossword-service/**"
+      - "service-starter/**"
       - "pom.xml"
 
 jobs:
@@ -36,4 +37,4 @@ jobs:
         run: docker info
 
       - name: Run tests
-        run: mvn -B -ntp -f crossword-service/pom.xml clean verify
+        run: mvn -B -ntp -pl crossword-service -am clean verify
