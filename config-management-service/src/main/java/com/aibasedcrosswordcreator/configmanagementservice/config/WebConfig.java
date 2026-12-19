@@ -1,7 +1,7 @@
 package com.aibasedcrosswordcreator.configmanagementservice.config;
 
 import com.aibasedcrosswordcreator.configmanagementservice.interceptor.ConfigPropertyInterceptor;
-import com.aibasedcrosswordcreator.configmanagementservice.interceptor.RequestLoggingInterceptor;
+import com.aibasedcrosswordcreator.starter.logging.RequestLoggingInterceptor;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.reactive.function.client.WebClient;

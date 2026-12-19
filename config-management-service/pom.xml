@@ -94,6 +94,13 @@
             <optional>true</optional>
         </dependency>
 
+        <!-- Service Starter -->
+        <dependency>
+            <groupId>com.aibasedcrosswordcreator</groupId>
+            <artifactId>service-starter</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
         <!-- Tests -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
