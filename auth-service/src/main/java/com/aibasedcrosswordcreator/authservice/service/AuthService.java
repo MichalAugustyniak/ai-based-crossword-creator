@@ -15,6 +15,6 @@ public class AuthService {
     private final KeycloakApi keycloakApi;
 
     public Token getToken(@NotNull TokenRequestDTO request) {
-        return keycloakApi.getToken(request.username(), request.password(), "password");
+        return keycloakApi.getUserAccessToken(request.username(), request.password());
     }
 }
