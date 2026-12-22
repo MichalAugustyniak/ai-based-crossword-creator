@@ -1,7 +1,8 @@
 package com.aibasedcrosswordcreator.aiservice.config;
 
-import com.aibasedcrosswordcreator.aiservice.keycloak.api.KeycloakApi;
+import org.keycloak.OAuth2Constants;
 import org.keycloak.admin.client.Keycloak;
+import org.keycloak.admin.client.KeycloakBuilder;
 import org.keycloak.admin.client.resource.RealmResource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -14,34 +15,19 @@ public class KeycloakConfig {
             @Value("${keycloak.server.url}") String serverUrl,
             @Value("${keycloak.realm.name}") String realmName,
             @Value("${keycloak.realm.client.id}") String clientId,
-            @Value("${keycloak.realm.client.secret}") String clientSecret,
-            @Value("${keycloak.admin.username}") String username,
-            @Value("${keycloak.admin.password}") String password
+            @Value("${keycloak.realm.client.secret}") String clientSecret
     ) {
-        return Keycloak.getInstance(
-                serverUrl,
-                realmName,
-                username,
-                password,
-                clientId,
-                clientSecret
-        );
+        return KeycloakBuilder.builder()
+                .serverUrl(serverUrl)
+                .realm(realmName)
+                .clientId(clientId)
+                .clientSecret(clientSecret)
+                .grantType(OAuth2Constants.CLIENT_CREDENTIALS)
+                .build();
     }
 
     @Bean
-    public RealmResource realmResource(Keycloak keycloak, @Value("keycloak.realm.name") String realm) {
-        return keycloak.realm(realm);
-    }
-
-    @Bean
-    public KeycloakApi keycloakApi(
-            @Value("${keycloak.realm.client.id}") String clientId,
-            @Value("${keycloak.server.url}") String hostUrl,
-            @Value("${keycloak.realm.client.secret}") String clientSecret,
-            @Value("${keycloak.admin.username}") String username,
-            @Value("${keycloak.admin.password}") String password,
-            @Value("${keycloak.realm.name}") String realmName
-    ) {
-        return new KeycloakApi(clientId, clientSecret, hostUrl, username, password, realmName);
+    public RealmResource realmResource(Keycloak keycloak, @Value("${keycloak.realm.name}") String realmName) {
+        return keycloak.realm(realmName);
     }
 }
